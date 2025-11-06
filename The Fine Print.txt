@@ -1,0 +1,619 @@
+var x = 0;
+var y = 0;
+var guy;
+var elem;
+var counter = 0;
+var moveStop = 0;
+var moveUpStop = 0;
+var moveRightStop = 0;
+var moveDownStop = 0;
+var moveLeftStop = 0;
+var moveUpDiag = 0;
+var moveDownDiag = 0;
+var moveRightDiag = 0;
+var moveLeftDiag = 0;
+var backround;
+var backround1;
+var backround2;
+var backround3;
+var backround4;
+var wall1;
+var wall2;
+var wall3;
+var wall4;
+var wall5;
+var wall6;
+var wall7;
+var wall8;
+var wall9;
+var wall10;
+var wall11;
+var wall12;
+var wall13;
+var barrier1;
+var barrier2;
+var barrier3;
+var barrier4;
+var floor;
+var floor1;
+var floor2;
+var floor3;
+var door1;
+var door2;
+var door3;
+var pushDoor1;
+var pushDoor2;
+var pushDoor3;
+var trigger1;
+var trigger2;
+var trigger3;
+var trigger4;
+
+function start(){
+    removeAll();
+    stopTimer(loadMap);
+    
+    guy = new Rectangle(35, 35);
+    guy.setPosition(getWidth()/2 - guy.getWidth()/2, getHeight()/2 - guy.getWidth()/2);
+    
+    backround = new WebImage("https://codehs.com/uploads/1f70c3f79b72676d0cad8a8572b5107e");
+    backround.setSize(getWidth()*3, getHeight()*3);
+    backround.setPosition(backround.getWidth()/3*-1, backround.getHeight()/3*-1);
+    
+    backround1 = new Rectangle(getWidth()*3, getHeight()*3);
+    backround1.setPosition(500, 500);
+    backround1.setColor(Color.red);
+    
+    floor = new WebImage("https://codehs.com/uploads/26ba639a9d7714cd09e34e74f4c9210e");
+    floor.setSize(275, 275);
+    floor.setPosition(getWidth()/2 - floor.getWidth()/2, getHeight()/2 - floor.getHeight()/2);
+    
+    floor1 = new WebImage("https://codehs.com/uploads/26ba639a9d7714cd09e34e74f4c9210e");
+    floor1.setSize(175, 275);
+    floor1.setPosition(getWidth()/2 - floor.getWidth()/2 + floor.getWidth(), getHeight()/2 - floor.getHeight()/2);
+    
+    floor2 = new WebImage("https://codehs.com/uploads/26ba639a9d7714cd09e34e74f4c9210e");
+    floor2.setSize(175, 275);
+    floor2.setPosition(getWidth()/2 - floor.getWidth()/2 + floor.getWidth(), getHeight()/2 - floor.getHeight()/2 - floor.getHeight());
+    
+    floor3 = new WebImage("https://codehs.com/uploads/26ba639a9d7714cd09e34e74f4c9210e");
+    floor3.setSize(175, 275);
+    floor3.setPosition(getWidth()/2 - floor.getWidth()/2 + floor.getWidth(), getHeight()/2 - floor.getHeight()/2 + floor.getHeight());
+    
+    wall1 = new Rectangle(floor.getWidth(), 20);
+    wall1.setPosition(floor.getX(), floor.getY());
+    
+    wall2 = new Rectangle(floor.getWidth(), 20);
+    wall2.setPosition(floor.getX(), floor.getY() + floor.getHeight() - wall2.getHeight());
+    
+    wall3 = new Rectangle(20, floor.getHeight());
+    wall3.setPosition(floor.getX(), floor.getY());
+    
+    wall4 = new Rectangle(20, floor.getHeight());
+    wall4.setPosition(floor.getX() + floor.getWidth() - wall4.getWidth(), floor.getY());
+    
+    wall5 = new Rectangle(floor2.getWidth(), 20);
+    wall5.setPosition(floor.getX() + floor.getWidth() - wall4.getWidth(), floor.getY());
+    
+    wall6 = new Rectangle(20, floor.getHeight());
+    wall6.setPosition(floor.getX() + floor1.getWidth() - wall4.getWidth() + floor.getWidth(), floor.getY());
+    
+    wall7 = new Rectangle(floor2.getWidth(), 20);
+    wall7.setPosition(floor.getX() + floor.getWidth() - wall4.getWidth(), floor.getY() + floor.getHeight() - wall7.getHeight());
+    
+    wall8 = new Rectangle(floor2.getWidth(), 20);
+    wall8.setPosition(floor2.getX(), floor2.getY());
+    
+    wall9 = new Rectangle(20, floor.getWidth());
+    wall9.setPosition(floor2.getX() - wall9.getWidth(), floor2.getY());
+    
+    wall10 = new Rectangle(20, floor.getWidth());
+    wall10.setPosition(floor2.getX() + floor2.getWidth() - wall10.getWidth(), floor2.getY());
+    
+    wall11 = new Rectangle(floor3.getWidth(), 20);
+    wall11.setPosition(floor3.getX(), floor3.getY() + floor3.getHeight() - wall11.getHeight());
+    
+    wall12 = new Rectangle(20, floor.getWidth());
+    wall12.setPosition(floor3.getX() - wall12.getWidth(), floor3.getY());
+    
+    wall13 = new Rectangle(20, floor.getWidth());
+    wall13.setPosition(floor3.getX() + floor3.getWidth() - wall13.getWidth(), floor3.getY());
+    
+    /*barrier1 = new Rectangle(floor.getWidth(), 20 + guy.getWidth()/2);
+    barrier1.setPosition(floor.getX(), floor.getY());
+    
+    barrier2 = new Rectangle(floor.getWidth(), 20 + guy.getWidth()/2);
+    barrier2.setPosition(floor.getX(), floor.getY() + floor.getHeight() - wall2.getHeight() - barrier2.getHeight()/2);
+    
+    barrier3 = new Rectangle(20 + guy.getWidth()/2, floor.getWidth());
+    barrier3.setPosition(floor.getX(), floor.getY());
+    
+    barrier4 = new Rectangle(20 + guy.getWidth()/2, floor.getWidth());
+    barrier4.setPosition(floor.getX() + floor.getWidth() - wall4.getWidth() - barrier4.getWidth()/2, floor.getY());*/
+    
+    trigger1 = new Rectangle(50,500);
+    trigger1.setPosition(-40,0);
+    
+    trigger2 = new Rectangle(50,500);
+    trigger2.setPosition(390,0);
+    
+    trigger3 = new Rectangle(400,50);
+    trigger3.setPosition(0,-40);
+    
+    trigger4 = new Rectangle(400,50);
+    trigger4.setPosition(0, getHeight()-10);
+    
+    door1 = new WebImage("https://codehs.com/uploads/d12012259fe5a7b59f6cb81670062c1a");
+    door1.setSize(wall3.getWidth(), guy.getHeight()*2);
+    door1.setPosition(wall4.getX(), wall4.getY() + wall4.getHeight()/2 - door1.getHeight()/2);
+    
+    door2 = new WebImage("https://codehs.com/uploads/d12012259fe5a7b59f6cb81670062c1a");
+    door2.setSize(guy.getWidth()*2, wall3.getWidth());
+    door2.setPosition(wall4.getX() + floor1.getWidth()/2 - door2.getWidth()/2 + 10, wall4.getY());
+    
+    door3 = new WebImage("https://codehs.com/uploads/d12012259fe5a7b59f6cb81670062c1a");
+    door3.setSize(guy.getWidth()*2, wall3.getWidth());
+    door3.setPosition(wall4.getX() + floor1.getWidth()/2 - door3.getWidth()/2 + 10, wall4.getY() + wall4.getHeight() - door3.getHeight());
+    
+    pushDoor1 = new WebImage("https://codehs.com/uploads/cd2efd301b28a82c1c2baec9607936e5");
+    pushDoor1.setSize(wall3.getWidth(), guy.getHeight()*2);
+    pushDoor1.setPosition(wall10.getX(), wall10.getY() + wall10.getHeight()/2 - pushDoor1.getHeight()/2);
+    
+    pushDoor2 = new WebImage("https://codehs.com/uploads/cd2efd301b28a82c1c2baec9607936e5");
+    pushDoor2.setSize(0,0);
+    
+    //add everything + floor.getWidth()/2
+    //add(barrier1);add(barrier2);add(barrdddddddier3);add(barrier4);
+    //add(backround);add(backround1);
+    add(floor);add(floor1);add(floor2);add(floor3);
+    add(wall1);add(wall2);add(wall3);add(wall4);add(wall5);add(wall6);add(wall7);add(wall8);add(wall9);add(wall10);add(wall11);add(wall12);add(wall13);
+    add(door1);add(door2);add(door3);
+    add(pushDoor1);
+    //add(trigger1);add(trigger2);add(trigger3);add(trigger4);
+    add(guy);
+    
+    //start sensors
+    keyDownMethod(movement);
+    keyUpMethod(antiMovement);
+    setTimer(loadMap, 100);
+    setTimer(collision, 10);
+}
+
+function roomBlankTest(){
+    stopTimer(loadMap);
+    removeAll();
+    add(floor);
+    add(wall1);add(wall2);add(wall3);add(wall4);
+    add(pushDoor2);
+    add(guy);
+    floor.setPosition(guy.getX() - guy.getWidth(), guy.getY() + guy.getHeight()/2 - floor.getHeight()/2);
+    wall1.setPosition(floor.getX(), floor.getY());
+    wall2.setPosition(floor.getX(), floor.getY() + floor.getHeight() - wall2.getHeight());
+    wall3.setPosition(floor.getX(), floor.getY());
+    wall4.setPosition(floor.getX() + floor.getWidth() - wall4.getWidth(), floor.getY());
+    pushDoor2.setSize(wall3.getWidth(), guy.getHeight()*2);
+    pushDoor2.setPosition(wall3.getX(), wall3.getY() + wall3.getHeight()/2 - pushDoor2.getHeight()/2);
+    setTimer(loadMap, 100);
+}
+
+//colision of guy
+function collision(){
+    var elemUp = getElementAt(guy.getX() + guy.getWidth()/2, guy.getY() -1);
+    var elemLeft = getElementAt(guy.getX() -1, guy.getY() + guy.getHeight()/2);
+    var elemDown = getElementAt(guy.getX() + guy.getWidth()/2, guy.getY() + guy.getHeight() +1);
+    var elemRight = getElementAt(guy.getX() + guy.getWidth() +1, guy.getY() + guy.getHeight()/2);
+    
+    /*var elemTopLeftVert = getElementAt(guy.getX() + 1, guy.getY() - 1);
+    var elemTopRightVert = getElementAt(guy.getX() + guy.getWidth() - 1, guy.getY() - 1);
+    var elemBottomLeftVert = getElementAt(guy.getX() + 1, guy.getY() + guy.getHeight() + 1);
+    var elemBottomRightVert = getElementAt(guy.getX() + guy.getWidth() + -1, guy.getY() + guy.getHeight() + 1);
+    
+    var elemTopLeftHoriz = getElementAt(guy.getX() - 1, guy.getY() + 1);
+    var elemTopRightHoriz = getElementAt(guy.getX() + guy.getWidth() + 1, guy.getY() + 1);
+    var elemBottomLeftHoriz = getElementAt(guy.getX() - 1, guy.getY() + guy.getHeight() - 1);
+    var elemBottomRightHoriz = getElementAt(guy.getX() + guy.getWidth() + 1, guy.getY() + guy.getHeight() - 1);*/
+    
+    if (elemUp == wall1){
+        stopTimer(moveUp);
+    }
+    if (elemLeft == wall3){
+        stopTimer(moveLeft);
+    }
+    if (elemDown == wall2){
+        stopTimer(moveDown);
+    }
+    if (elemRight == wall6){
+        stopTimer(moveRight);
+    }
+    if (elemLeft == wall9){
+        stopTimer(moveLeft);
+    }
+    if (elemRight == wall10){
+        stopTimer(moveRight);
+    }
+    if (elemUp == wall8){
+       stopTimer(moveUp);
+    }
+    if (elemLeft == wall12){
+        stopTimer(moveLeft);
+    }
+    if (elemRight == wall13){
+        stopTimer(moveRight);
+    }
+    if (elemDown == wall11){
+       stopTimer(moveDown);
+    }
+    
+    //door walls #4,5,7
+    if (elemUp == wall4){
+       stopTimer(moveUp);
+    }
+    if (elemDown == wall4){
+        stopTimer(moveDown);
+    }
+    if (elemLeft == wall4){
+        stopTimer(moveLeft);
+    }
+    if (elemRight == wall4){
+        stopTimer(moveRight);
+    }
+    
+    if (elemUp == wall5){
+        stopTimer(moveUp);
+    }
+    if (elemDown == wall5){
+        stopTimer(moveDown);
+    }
+    if (elemLeft == wall5){
+        stopTimer(moveLeft);
+    }
+    if (elemRight == wall5){
+        stopTimer(moveRight);
+    }
+    
+    if (elemRight == wall7){
+        stopTimer(moveRight);
+    }
+    if (elemLeft == wall7){
+        stopTimer(moveLeft);
+    }
+    if (elemDown == wall7){
+        stopTimer(moveDown);
+    }
+    if (elemUp == wall7){
+        stopTimer(moveUp);
+    }
+    
+    //pushDoors
+    if (elemRight == pushDoor1){
+        var roomBlank = roomBlankTest();
+    }
+    if (elemLeft == pushDoor2){
+        var roomBlank = start();
+    }
+    /*
+    //corrner of 4
+    if (elemTopLeftVert == wall4){
+        stopTimer(moveUp);
+    }
+    if (elemTopRightVert == wall4){
+        stopTimer(moveUp);
+    }
+    if (elemBottomLeftVert == wall4){
+        stopTimer(moveDown);
+    }
+    if (elemBottomRightVert == wall4){
+        stopTimer(moveDown);
+    }
+    //corrner of 5
+    if (elemTopLeftHoriz == wall5){
+        stopTimer(moveLeft);
+    }
+    if (elemTopRightHoriz == wall5){
+        stopTimer(moveRight);
+    }
+    if (elemBottomLeftHoriz == wall5){
+        stopTimer(moveLeft);
+    }
+    if (elemBottomRightHoriz == wall5){
+        stopTimer(moveRight);
+    }
+    //corrner of 7
+    if (elemTopRightHoriz == wall7){
+        stopTimer(moveRight);
+    }
+    if (elemTopLeftHoriz == wall7){
+        stopTimer(moveLeft);
+    }
+    if (elemBottomRightHoriz == wall7){
+        stopTimer(moveRight);
+    }
+    if (elemBottomLeftHoriz == wall7){
+        stopTimer(moveLeft);
+    }*/
+    
+    /*if (elemTopLeft == wall1){
+        stopTimer(moveUp);
+    }
+    if (elemTopRight == wall3){
+        stopTimer(moveLeft);
+    }
+    if (elemBottomRight == wall2){
+        stopTimer(moveDown);
+    }
+    if (elemBottomLeft == wall4){
+        stopTimer(moveRight);
+    }
+    if (elemTopLeft == wall4){
+       stopTimer(moveUp);
+    }
+    if (elemBottomRight == wall4){
+        stopTimer(moveDown);
+    }
+    if (elemTopRight == wall4){
+        stopTimer(moveLeft);
+    }
+    if (elemBottomLeft == wall6){
+        stopTimer(moveRight);
+    }
+    if (elemTopLeft == wall5){
+        stopTimer(moveUp);
+    }
+    if (elemBottomRight == wall7){
+        stopTimer(moveDown);
+    }*/
+}
+
+//movement function of backround
+function movement(e){
+    if (moveStop == 0){
+        if(e.keyCode == Keyboard.letter('W')){
+            if (moveUpStop == 0){
+                stopTimer(moveUp);
+                setTimer(moveUp, 50);
+                stopTimer(moveDown);
+                stopTimer(moveLeft);
+                stopTimer(moveRight);
+                x = 0;
+                y = 7;
+                moveUpDiag = 1;
+            }
+            moveUpStop = 1;
+        }
+        if(e.keyCode == Keyboard.letter('D')){
+            if (moveRightStop == 0){
+                stopTimer(moveRight);
+                setTimer(moveRight, 50);
+                stopTimer(moveUp);
+                stopTimer(moveDown);
+                stopTimer(moveLeft);
+                x = -7;
+                y = 0;
+                moveRightDiag = 1;
+            }
+            moveRightStop = 1;
+        }
+        if(e.keyCode == Keyboard.letter('S')){
+            if (moveDownStop == 0){
+                stopTimer(moveDown);
+                setTimer(moveDown, 50);
+                stopTimer(moveUp);
+                stopTimer(moveLeft);
+                stopTimer(moveRight);
+                x = 0;
+                y = -7;
+                moveDownDiag = 1;
+            }
+            moveDownStop = 1;
+        }
+        if(e.keyCode == Keyboard.letter('A')){
+            if (moveLeftStop == 0){
+                stopTimer(moveLeft);
+                setTimer(moveLeft, 50);
+                stopTimer(moveUp);
+                stopTimer(moveDown);
+                stopTimer(moveRight);
+                x = 7;
+                y = 0;
+                moveLeftDiag = 1;
+            }
+            moveLeftStop = 1;
+        }
+        if(e.keyCode == Keyboard.UP){
+            if (moveUpStop == 0){
+                stopTimer(moveUp);
+                setTimer(moveUp, 50);
+                stopTimer(moveDown);
+                stopTimer(moveLeft);
+                stopTimer(moveRight);
+                x = 0;
+                y = 7;
+                moveUpDiag = 1;
+            }
+            moveUpStop = 1;
+        }
+        if(e.keyCode == Keyboard.RIGHT){
+            if (moveRightStop == 0){
+                stopTimer(moveRight);
+                setTimer(moveRight, 50);
+                stopTimer(moveUp);
+                stopTimer(moveDown);
+                stopTimer(moveLeft);
+                x = -7;
+                y = 0;
+                moveRightDiag = 1;
+            }
+            moveRightStop = 1;
+        }
+        if(e.keyCode == Keyboard.DOWN){
+            if (moveDownStop == 0){
+                stopTimer(moveDown);
+                setTimer(moveDown, 50);
+                stopTimer(moveUp);
+                stopTimer(moveLeft);
+                stopTimer(moveRight);
+                x = 0;
+                y = -7;
+                moveDownDiag = 1;
+            }
+            moveDownStop = 1;
+        }
+        if(e.keyCode == Keyboard.LEFT){
+            if (moveLeftStop == 0){
+                stopTimer(moveLeft);
+                setTimer(moveLeft, 50);
+                stopTimer(moveUp);
+                stopTimer(moveDown);
+                stopTimer(moveRight);
+                x = 7;
+                y = 0;
+                moveLeftDiag = 1;
+            }
+            moveLeftStop = 1;
+        }
+        /*if(moveUpDiag == 1 || moveRightDiag == 1 || moveDownDiag == 1 || moveLeftDiag == 1){
+            if(moveUpDiag == moveRightDiag){
+                println("right up working");
+            }
+            if(moveUpDiag == moveLeftDiag){
+                println("left up working");
+            }
+            if(moveDownDiag == moveRightDiag){
+                println("right down working");
+            }
+            if(moveDownDiag == moveLeftDiag){
+                println("left down working");
+            }
+        }*/
+    }
+}
+
+function antiMovement(e){
+    if(e.keyCode == Keyboard.letter('w')){
+        stopTimer(moveUp);
+        moveUpStop = 0;
+    }
+    if(e.keyCode == Keyboard.letter('d')){
+        stopTimer(moveRight);
+        moveRightStop = 0;
+    }
+    if(e.keyCode == Keyboard.letter('s')){
+        stopTimer(moveDown);
+        moveDownStop = 0;
+    }
+    if(e.keyCode == Keyboard.letter('a')){
+        stopTimer(moveLeft);
+        moveLeftStop = 0;
+    }
+    if(e.keyCode == Keyboard.UP){
+        stopTimer(moveUp);
+        moveUpStop = 0;
+    }
+    if(e.keyCode == Keyboard.RIGHT){
+        stopTimer(moveRight);
+        moveRightStop = 0;
+    }
+    if(e.keyCode == Keyboard.DOWN){
+        stopTimer(moveDown);
+        moveDownStop = 0;
+    }
+    if(e.keyCode == Keyboard.LEFT){
+        stopTimer(moveLeft);
+        moveLeftStop = 0;
+    }
+}
+
+function moveUp(){
+    backround.move(x, y);backround1.move(x, y);
+    trigger3.move(x, y);trigger4.move(x, y);
+    door1.move(x, y);door2.move(x, y);door3.move(x, y);
+    pushDoor1.move(x, y);pushDoor2.move(x, y);
+    floor.move(x, y);floor1.move(x, y);floor2.move(x, y);floor3.move(x, y);
+    wall1.move(x, y);wall2.move(x, y);wall3.move(x, y);wall4.move(x, y);wall5.move(x, y);wall6.move(x, y);wall7.move(x, y);wall8.move(x, y);wall9.move(x, y);wall10.move(x, y);wall11.move(x, y);wall12.move(x, y);wall13.move(x, y);
+}
+
+function moveRight(){
+    backround.move(x, y);backround1.move(x, y);
+    trigger3.move(x, y);trigger4.move(x, y);
+    door1.move(x, y);door2.move(x, y);door3.move(x, y);
+    pushDoor1.move(x, y);pushDoor2.move(x, y);
+    floor.move(x, y);floor1.move(x, y);floor2.move(x, y);floor3.move(x, y);
+    wall1.move(x, y);wall2.move(x, y);wall3.move(x, y);wall4.move(x, y);wall5.move(x, y);wall6.move(x, y);wall7.move(x, y);wall8.move(x, y);wall9.move(x, y);wall10.move(x, y);wall11.move(x, y);wall12.move(x, y);wall13.move(x, y);
+}
+
+function moveDown(){
+    backround.move(x, y);backround1.move(x, y);
+    trigger3.move(x, y);trigger4.move(x, y);
+    door1.move(x, y);door2.move(x, y);door3.move(x, y);
+    pushDoor1.move(x, y);pushDoor2.move(x, y);
+    floor.move(x, y);floor1.move(x, y);floor2.move(x, y);floor3.move(x, y);
+    wall1.move(x, y);wall2.move(x, y);wall3.move(x, y);wall4.move(x, y);wall5.move(x, y);wall6.move(x, y);wall7.move(x, y);wall8.move(x, y);wall9.move(x, y);wall10.move(x, y);wall11.move(x, y);wall12.move(x, y);wall13.move(x, y);
+}
+
+function moveLeft(){
+    backround.move(x, y);backround1.move(x, y);
+    trigger3.move(x, y);trigger4.move(x, y);
+    door1.move(x, y);door2.move(x, y);door3.move(x, y);
+    pushDoor1.move(x, y);pushDoor2.move(x, y);
+    floor.move(x, y);floor1.move(x, y);floor2.move(x, y);floor3.move(x, y);
+    wall1.move(x, y);wall2.move(x, y);wall3.move(x, y);wall4.move(x, y);wall5.move(x, y);wall6.move(x, y);wall7.move(x, y);wall8.move(x, y);wall9.move(x, y);wall10.move(x, y);wall11.move(x, y);wall12.move(x, y);wall13.move(x, y);
+}
+
+function loadMap(){
+    elem = getElementAt(guy.getX() + guy.getWidth()/2, guy.getY() + guy.getHeight() + 1);
+    
+    if (elem == trigger1){
+        println("trigger 1 works");
+        
+        if (counter == 0){
+            counter++;
+            backround1.setPosition(-1200 - guy.getWidth(), 0);
+        }
+    }
+    /*
+        
+        //barrier1.move(0, 5);barrier2.move(0, 5);barrier3.move(0, 5);barrier4.move(0, 5);
+        
+        //barrier1.move(5, 0);barrier2.move(5, 0);barrier3.move(5, 0);barrier4.move(5, 0);
+    
+        //barrier1.move(0, -5);barrier2.move(0, -5);barrier3.move(0, -5);barrier4.move(0, -5);
+    
+        //barrier1.move(-5, 0);barrier2.move(-5, 0);barrier3.move(-5, 0);barrier4.move(-5, 0);
+    
+    if (elem == barrier1){
+        println("barrier 1 works");
+    }
+    if (elem == barrier2){
+        println("barrier 2 works");
+    }
+    if (elem == barrier3){
+        println("barrier 3 works");
+    }
+    if (elem == barrier4){
+        println("barrier 4 works");
+    }
+    if (elem == trigger1){
+        backround1 = new WebImage("https://codehs.com/uploads/1f70c3f79b72676d0cad8a8572b5107e");
+        backround1.setSize(backround1.getWidth() - backround1.getWidth()*2, 0);
+        backround1.setPosition(backround1.getWidth()/3*-1, backround1.getHeight()/3*-1);
+        add(backround1);
+    }
+    if (elem == trigger3){
+        backround = new WebImage("https://codehs.com/uploads/1f70c3f79b72676d0cad8a8572b5107e");
+        backround.setSize(getWidth()*3, getHeight()*3);
+        backround.setPosition(backround.getWidth()/3*-1, backround.getHeight()/3*-1);
+        add(backround);
+    }
+    if (elem == trigger2){
+        backround = new WebImage("https://codehs.com/uploads/1f70c3f79b72676d0cad8a8572b5107e");
+        backround.setSize(getWidth()*3, getHeight()*3);
+        backround.setPosition(backround.getWidth()/3*-1, backround.getHeight()/3*-1);
+        add(backround);
+    }
+    if (elem == trigger4){
+        backround = new WebImage("https://codehs.com/uploads/1f70c3f79b72676d0cad8a8572b5107e");
+        backround.setSize(getWidth()*3, getHeight()*3);
+        backround.setPosition(backround.getWidth()/3*-1, backround.getHeight()/3*-1);
+        add(backround);
+    }*/
+}
